@@ -1,0 +1,1 @@
+<img src="{{ asset('img/BPS.png') }}" alt="logo-bps" {{ $attributes->merge(['class' => 'w-16 h-16 object-contain']) }}>
