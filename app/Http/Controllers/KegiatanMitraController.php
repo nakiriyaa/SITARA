@@ -94,28 +94,82 @@ class KegiatanMitraController extends Controller
 
     public function store(Request $request, Kegiatan $kegiatan)
     {
-        $request->validate([
-            'mitra_ids' => 'required|array',
-            'mitra_ids.*' => 'exists:mitras,id',
-        ]);
+        if ($request->has('select_all') && $request->select_all) {
+            // --- Tambahkan semua hasil filter (notJoinedQuery) ---
+            $notJoinedQuery = Mitra::whereDoesntHave('kegiatans', function ($q) use ($kegiatan) {
+                $q->where('kegiatan_id', $kegiatan->id);
+            });
 
-        $kegiatan->mitras()->syncWithoutDetaching($request->mitra_ids);
+            if ($request->add_search) {
+                $notJoinedQuery->where(function ($q) use ($request) {
+                    $q->where('nama', 'like', "%{$request->add_search}%")
+                        ->orWhere('sobat_id', 'like', "%{$request->add_search}%");
+                });
+            }
+            if ($request->add_posisi) {
+                $notJoinedQuery->where('posisi_id', $request->add_posisi);
+            }
+            if ($request->add_kecamatan) {
+                $notJoinedQuery->where('kecamatan_id', $request->add_kecamatan);
+            }
+            if ($request->add_hamil !== null && $request->add_hamil !== '') {
+                $notJoinedQuery->where('hamil', $request->add_hamil == '1' ? 'Ya' : 'Tidak');
+            }
 
-        return back()->with('success', 'Mitra berhasil ditambahkan.');
+            $mitraIds = $notJoinedQuery->pluck('id');
+            $kegiatan->mitras()->syncWithoutDetaching($mitraIds);
+
+            return back()->with('success', 'Semua mitra sesuai filter berhasil ditambahkan.');
+        } else {
+            // --- Tambahkan mitra terpilih (checkbox per halaman) ---
+            $request->validate([
+                'mitra_ids' => 'required|array',
+                'mitra_ids.*' => 'exists:mitras,id',
+            ]);
+
+            $kegiatan->mitras()->syncWithoutDetaching($request->mitra_ids);
+
+            return back()->with('success', 'Mitra berhasil ditambahkan.');
+        }
     }
+
 
     public function bulkDelete(Request $request, Kegiatan $kegiatan)
     {
-        if ($request->delete_all) {
-            $kegiatan->mitras()->detach();
+        if ($request->has('delete_all') && $request->delete_all) {
+            // --- Hapus semua hasil filter ---
+            $joinedQuery = $kegiatan->mitras();
+
+            if ($request->search) {
+                $joinedQuery->where(function ($q) use ($request) {
+                    $q->where('nama', 'like', "%{$request->search}%")
+                        ->orWhere('sobat_id', 'like', "%{$request->search}%");
+                });
+            }
+            if ($request->posisi) {
+                $joinedQuery->where('posisi_id', $request->posisi);
+            }
+            if ($request->kecamatan) {
+                $joinedQuery->where('kecamatan_id', $request->kecamatan);
+            }
+            if ($request->hamil !== null && $request->hamil !== '') {
+                $joinedQuery->where('hamil', $request->hamil == '1' ? 'Ya' : 'Tidak');
+            }
+
+            $ids = $joinedQuery->pluck('mitras.id'); // ambil semua ID hasil filter
+            $kegiatan->mitras()->detach($ids);
+
+            return back()->with('success', 'Semua mitra sesuai filter berhasil dihapus.');
         } else {
+            // --- Hapus mitra yang dipilih (per halaman) ---
             $request->validate([
                 'selectedMitras' => 'required|array',
                 'selectedMitras.*' => 'exists:mitras,id',
             ]);
-            $kegiatan->mitras()->detach($request->selectedMitras);
-        }
 
-        return back()->with('success', 'Mitra berhasil dihapus.');
+            $kegiatan->mitras()->detach($request->selectedMitras);
+
+            return back()->with('success', 'Mitra berhasil dihapus.');
+        }
     }
 }

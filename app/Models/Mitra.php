@@ -35,12 +35,4 @@ class Mitra extends Model
     {
         return $this->belongsToMany(Kegiatan::class, 'kegiatan_mitras', 'mitra_id', 'kegiatan_id');
     }
-
-
-
-    public function riwayatKegiatan()
-    {
-        return $this->belongsToMany(Kegiatan::class, 'riwayat_kegiatan_mitras')
-            ->withPivot(['tanggal_selesai', 'catatan', 'hasil']);
-    }
 }

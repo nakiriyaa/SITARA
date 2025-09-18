@@ -54,35 +54,6 @@ class KegiatanController extends Controller
             ->with('success', 'Kegiatan berhasil dibuat.');
     }
 
-
-    // public function edit(Kegiatan $kegiatan)
-    // {
-    //     // Semua mitra
-    //     $mitras = Mitra::all();
-
-    //     // Ambil ID mitra yang sudah ikut kegiatan
-    //     $selectedMitraIds = $kegiatan->mitras->pluck('id')->toArray();
-
-    //     // Mitra yang tersedia untuk dipilih (tidak termasuk yang sudah ikut)
-    //     $availableMitras = $mitras->whereNotIn('id', $selectedMitraIds)
-    //         ->map(fn($m) => [
-    //             'id' => $m->id,
-    //             'nama' => $m->nama,
-    //             'sobat_id' => $m->sobat_id,
-    //         ])->values();
-
-    //     // Mitra yang sudah ikut kegiatan
-    //     $selectedMitras = $kegiatan->mitras
-    //         ->map(fn($m) => [
-    //             'id' => $m->id,
-    //             'nama' => $m->nama,
-    //             'sobat_id' => $m->sobat_id,
-    //         ])->values();
-
-    //     return view('kegiatan.edit', compact('kegiatan', 'availableMitras', 'selectedMitras'));
-    // }
-
-
     public function edit($id)
     {
         $kegiatan = Kegiatan::with('mitras')->findOrFail($id);

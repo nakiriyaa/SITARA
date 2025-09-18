@@ -62,7 +62,7 @@
 
                                 <div class="flex justify-end">
                                     <button type="submit"
-                                        class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Terapkan</button>
+                                        class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 w-full">Terapkan</button>
                                 </div>
                             </form>
                         </div>
@@ -203,9 +203,9 @@
                                     <option value="1" @selected($hamil === '1')>Ya</option>
                                     <option value="0" @selected($hamil === '0')>Tidak</option>
                                 </select>
-                                <div class="flex justify-between">
+                                <div class="flex justify-end">
                                     <button type="submit"
-                                        class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700">Terapkan</button>
+                                        class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 w-full">Terapkan</button>
                                 </div>
                             </form>
                         </div>

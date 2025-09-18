@@ -5,13 +5,14 @@ namespace App\Http\Controllers;
 use Carbon\Carbon;
 use App\Models\Mitra;
 use App\Models\Posisi;
+use App\Models\Kegiatan;
 use App\Models\Kecamatan;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
+use Maatwebsite\Excel\Concerns\WithHeadings;
+use Maatwebsite\Excel\Concerns\FromCollection;
 
 
 
@@ -138,6 +139,25 @@ class MitraController extends Controller
 
         return $mitras;
     }
+
+    public function removeKegiatan(Mitra $mitra, Kegiatan $kegiatan)
+    {
+        $mitra->kegiatans()->detach($kegiatan->id);
+
+        return back()->with('success', 'Kegiatan berhasil dihapus dari mitra.');
+    }
+
+    public function addKegiatan(Request $request, Mitra $mitra)
+    {
+        $request->validate([
+            'kegiatan_id' => 'required|exists:kegiatans,id',
+        ]);
+
+        $mitra->kegiatans()->syncWithoutDetaching([$request->kegiatan_id]);
+
+        return back()->with('success', 'Kegiatan berhasil ditambahkan ke mitra.');
+    }
+
 
 
 
@@ -283,12 +303,29 @@ class MitraController extends Controller
      */
     public function edit(Mitra $mitra)
     {
-        // Ambil daftar posisi dan kecamatan untuk select
         $posisis = Posisi::orderBy('nama')->get();
         $kecamatans = Kecamatan::orderBy('nama')->get();
 
-        return view('mitra.edit', compact('mitra', 'posisis', 'kecamatans'));
+        // Ambil kegiatan dari relasi pivot, order seperti KegiatanController
+        $kegiatans = $mitra->kegiatans()
+            ->orderBy('id', 'desc')
+            ->paginate(10)
+            ->withQueryString();
+
+        // Ambil kegiatan yang belum diikuti mitra
+        $availableKegiatans = Kegiatan::whereDoesntHave('mitras', function ($q) use ($mitra) {
+            $q->where('mitra_id', $mitra->id);
+        })->orderBy('nama')->get();
+
+        return view('mitra.edit', compact(
+            'mitra',
+            'posisis',
+            'kecamatans',
+            'kegiatans',
+            'availableKegiatans'
+        ));
     }
+
 
     /**
      * Update the specified resource in storage.

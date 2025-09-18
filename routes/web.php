@@ -18,6 +18,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/mitra/{mitra}', [MitraController::class, 'destroy'])->name('mitra.destroy');
     Route::post('/mitra/import', [MitraController::class, 'import'])->name('mitra.import');
     Route::get('/mitra/export', [MitraController::class, 'export'])->name('mitra.export');
+    // routes/web.php
+    Route::delete('/mitra/{mitra}/kegiatan/{kegiatan}', [\App\Http\Controllers\MitraController::class, 'removeKegiatan'])
+        ->name('mitra.kegiatan.destroy');
+
+    Route::post('/mitra/{mitra}/kegiatan/create', [\App\Http\Controllers\MitraController::class, 'addKegiatan'])
+        ->name('mitra.kegiatan.store');
+
 
     Route::prefix('kegiatan/{kegiatan}')->group(function () {
         Route::get('mitra', [KegiatanMitraController::class, 'index'])->name('kegiatan.mitra.index');

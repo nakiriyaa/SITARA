@@ -11,19 +11,19 @@ class KegiatanSeeder extends Seeder
     {
         $kegiatans = [
             [
-                'nama' => 'Pelatihan Kesehatan',
+                'nama' => 'Susenas 2025',
                 'tanggal_mulai' => '2025-09-01',
                 'tanggal_selesai' => '2025-09-10',
             ],
             [
-                'nama' => 'Sosialisasi Gizi',
+                'nama' => 'KCA 2025',
                 'tanggal_mulai' => '2025-09-05',
                 'tanggal_selesai' => '2025-09-15',
             ],
             [
-                'nama' => 'Pemeriksaan Ibu Hamil',
-                'tanggal_mulai' => '2025-09-12',
-                'tanggal_selesai' => '2025-09-20',
+                'nama' => 'Sensus Ekonomi 2026',
+                'tanggal_mulai' => '2026-02-12',
+                'tanggal_selesai' => '2026-09-20',
             ],
         ];
 

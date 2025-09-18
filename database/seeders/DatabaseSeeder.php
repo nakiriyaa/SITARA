@@ -21,7 +21,6 @@ class DatabaseSeeder extends Seeder
             MitraSeeder::class,
             KegiatanSeeder::class,
             KegiatanMitraSeeder::class,
-            RiwayatKegiatanMitraSeeder::class, // opsional
         ]);
     }
 }
