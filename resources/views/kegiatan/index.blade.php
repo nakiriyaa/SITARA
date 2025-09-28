@@ -30,7 +30,7 @@
 
                             <!-- Reset -->
                             <a href="{{ route('kegiatan.index') }}"
-                                class="h-10 px-4 text-sm bg-gray-500 text-white rounded-md hover:bg-gray-600 flex items-center">
+                                class="h-9 px-4 text-sm bg-gray-500 text-white rounded-md hover:bg-gray-600 flex items-center">
                                 Reset
                             </a>
 

@@ -55,10 +55,10 @@
                         <div class="flex items-center gap-2 flex-1 justify-end">
 
                             <!-- Reset -->
-                            <a href="{{ route('mitra.index') }}"
-                                class="h-10 px-4 text-sm bg-gray-500 text-white rounded-md hover:bg-gray-600 flex items-center">
+                            <button type="button" id="resetButton"
+                                class="h-9 px-4 text-sm bg-gray-500 text-white rounded-md hover:bg-gray-600 flex items-center">
                                 Reset
-                            </a>
+                            </button>
 
 
                             <!-- Filter Dropdown -->
