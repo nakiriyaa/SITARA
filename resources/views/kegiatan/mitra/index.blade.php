@@ -11,7 +11,7 @@
 
         <!-- ALERT -->
         @if (session('success'))
-            <div class="p-4 mb-4 text-sm text-green-800 rounded-lg bg-green-100">
+            <div class="p-4 mb-4 text-sm text-green-800 rounded-lg bg-green-300">
                 {{ session('success') }}
             </div>
         @endif
@@ -125,7 +125,14 @@
                 </table>
 
                 <!-- Button Tambah -->
-                <div class="mt-3 flex justify-end">
+                <div class="mt-3 flex justify-end gap-1">
+
+                    <!-- Batal -->
+                    <a href="{{ route('kegiatan.index') }}"
+                        class="h-10 px-5 text-sm bg-gray-500 text-white rounded-md hover:bg-gray-600 flex items-center">
+                        Batal
+                    </a>
+
                     <button type="button" id="btnAddSelected"
                         class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700">
                         Tambah Terpilih
@@ -235,7 +242,8 @@
                             <th class="px-3 py-2 border">Posisi</th>
                             <th class="px-3 py-2 border">Kecamatan</th>
                             <th class="px-3 py-2 border">Hamil</th>
-                            <th class="px-3 py-2 border check-column hidden"><input type="checkbox" id="selectAllJoined">
+                            <th class="px-3 py-2 border check-column hidden"><input type="checkbox"
+                                    id="selectAllJoined">
                             </th>
                         </tr>
                     </thead>

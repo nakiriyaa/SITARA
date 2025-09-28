@@ -1,10 +1,16 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Artisan;
 use App\Http\Controllers\MitraController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\KegiatanController;
 use App\Http\Controllers\KegiatanMitraController;
+
+Route::get('/storage-link', function () {
+    Artisan::call('storage:link');
+    return 'Storage link sukses';
+});
 
 Route::middleware(['auth', 'verified'])->group(function () {
 

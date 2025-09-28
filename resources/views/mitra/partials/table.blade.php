@@ -30,8 +30,11 @@
                         class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-1 rounded text-xs">Edit</a>
                     <form action="{{ route('mitra.destroy', $mitra) }}" method="POST" class="inline">
                         @csrf @method('DELETE')
-                        <button type="submit" onclick="return confirm('Yakin hapus mitra ini?')"
-                            class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-xs">Hapus</button>
+                        <button type="button"
+                            class="btnHapusMitra bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-xs"
+                            data-mitra-id="{{ $mitra->id }}" data-mitra-nama="{{ $mitra->nama }}">
+                            Hapus
+                        </button>
                     </form>
                 </td>
             </tr>

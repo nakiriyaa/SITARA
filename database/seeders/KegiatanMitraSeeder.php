@@ -13,7 +13,6 @@ class KegiatanMitraSeeder extends Seeder
             ['mitra_id' => 1, 'kegiatan_id' => 1],
             ['mitra_id' => 1, 'kegiatan_id' => 2],
             ['mitra_id' => 2, 'kegiatan_id' => 2],
-            ['mitra_id' => 3, 'kegiatan_id' => 3],
         ];
 
         foreach ($relasi as $item) {

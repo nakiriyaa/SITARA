@@ -24,7 +24,6 @@ class KegiatanController extends Controller
         return view('kegiatan.index', compact('kegiatans', 'search'));
     }
 
-
     public function create()
     {
         // Semua mitra untuk dropdown
@@ -65,9 +64,6 @@ class KegiatanController extends Controller
         return view('kegiatan.edit', compact('kegiatan', 'allMitras'));
     }
 
-
-
-
     public function update(Request $request, Kegiatan $kegiatan)
     {
         $request->validate([
@@ -81,5 +77,23 @@ class KegiatanController extends Controller
 
         return redirect()->route('kegiatan.index')
             ->with('success', 'Kegiatan berhasil diperbarui.');
+    }
+
+    public function destroy(Kegiatan $kegiatan)
+    {
+        try {
+            // Delete related records in kegiatan_mitra table first
+            KegiatanMitra::where('kegiatan_id', $kegiatan->id)->delete();
+            
+            // Then delete the kegiatan
+            $kegiatan->delete();
+
+            return redirect()->route('kegiatan.index')
+                ->with('success', 'Kegiatan berhasil dihapus.');
+                
+        } catch (\Exception $e) {
+            return redirect()->route('kegiatan.index')
+                ->with('error', 'Terjadi kesalahan saat menghapus kegiatan.');
+        }
     }
 }

@@ -9,6 +9,19 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+
+            <!-- ALERT -->
+            @if (session('success'))
+                <div class="p-4 mb-4 text-sm text-green-800 rounded-lg bg-green-300">
+                    {{ session('success') }}
+                </div>
+            @endif
+            @if (session('error'))
+                <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-300">
+                    {{ session('error') }}
+                </div>
+            @endif
+
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
 
@@ -42,10 +55,10 @@
                         <div class="flex items-center gap-2 flex-1 justify-end">
 
                             <!-- Reset -->
-                            <button type="button" id="resetButton"
-                                class="px-4 py-2 bg-gray-300 text-gray-700 text-sm rounded hover:bg-gray-400">
+                            <a href="{{ route('mitra.index') }}"
+                                class="h-10 px-4 text-sm bg-gray-500 text-white rounded-md hover:bg-gray-600 flex items-center">
                                 Reset
-                            </button>
+                            </a>
 
 
                             <!-- Filter Dropdown -->
@@ -62,7 +75,7 @@
                                     </svg>
                                 </button>
 
-                                <div id="filterDropdown"c
+                                <div id="filterDropdown"
                                     class="fixed hidden z-50 w-72 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5">
                                     <div class="p-4">
                                         <form id="filterForm" method="GET" action="{{ route('mitra.index') }}">
@@ -136,7 +149,7 @@
 
                                             <div class="flex justify-end gap-2 mt-2">
                                                 <button type="submit"
-                                                    class="px-4 py-2 bg-indigo-600 text-white text-sm rounded hover:bg-indigo-700">
+                                                    class="px-4 py-2 bg-indigo-600 text-white text-sm rounded hover:bg-indigo-700 w-full">
                                                     Terapkan
                                                 </button>
                                             </div>
@@ -164,10 +177,28 @@
                         @include('mitra.partials.table', ['mitras' => $mitras])
                     </div>
 
-
-
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus Mitra -->
+    <div id="modalHapusMitra"
+        class="hidden fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-md w-96">
+            <h2 class="text-lg font-bold mb-4">Konfirmasi Hapus Mitra</h2>
+            <p class="mb-4">Apakah Anda yakin ingin menghapus mitra <span id="namaMitraHapus"
+                    class="font-semibold"></span>?</p>
+            <form id="formHapusMitra" method="POST" action="">
+                @csrf
+                @method('DELETE')
+                <div class="flex justify-end space-x-2">
+                    <button type="button" id="btnBatalHapusMitra"
+                        class="px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600">Batal</button>
+                    <button type="submit" class="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700">Ya,
+                        Hapus</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -206,7 +237,11 @@
                         }
                     })
                     .then(res => res.text())
-                    .then(html => tableContainer.innerHTML = html);
+                    .then(html => tableContainer.innerHTML = html)
+                    .then(() => {
+                        // Re-attach delete button event listeners after AJAX content load
+                        attachDeleteButtonListeners();
+                    });
             };
 
             // Search AJAX
@@ -237,9 +272,54 @@
                 }
             });
 
+            // Function to attach delete button listeners
+            function attachDeleteButtonListeners() {
+                document.querySelectorAll('.btnHapusMitra').forEach(button => {
+                    button.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const mitraId = this.getAttribute('data-mitra-id');
+                        const mitraNama = this.getAttribute('data-mitra-nama');
+
+                        // Set the form action
+                        const form = document.getElementById('formHapusMitra');
+                        form.action = "{{ route('mitra.destroy', 'mitra_id') }}".replace(
+                            'mitra_id', mitraId);
+
+                        // Set the mitra name in the modal
+                        document.getElementById('namaMitraHapus').textContent = mitraNama;
+
+                        // Show the modal
+                        showModal('modalHapusMitra');
+                    });
+                });
+            }
+
+            // Function to show modal
+            function showModal(modalId) {
+                document.getElementById(modalId).classList.remove('hidden');
+            }
+
+            // Function to hide modal
+            function hideModal(modalId) {
+                document.getElementById(modalId).classList.add('hidden');
+            }
+
+            // Close Hapus Modal
+            document.getElementById('btnBatalHapusMitra')?.addEventListener('click', function() {
+                hideModal('modalHapusMitra');
+            });
+
+            // Close modals when clicking outside
+            document.getElementById('modalHapusMitra')?.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    hideModal('modalHapusMitra');
+                }
+            });
+
+            // Initial attachment of delete button listeners
+            attachDeleteButtonListeners();
+
         });
     </script>
-
-
 
 </x-app-layout>
